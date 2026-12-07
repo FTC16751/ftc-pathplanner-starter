@@ -151,10 +151,15 @@ names to `RepoAutosTest.NAMES` so the laptop test knows them.
 They read test autos (`src/test/resources/pathplanner`) and your real autos (`src/main/deploy/pathplanner`)
 without a robot. `RepoAutosTest` fails if an auto uses a name the robot doesn't have.
 
-## Credits
+## License and credits
 
-- FTC SDK: [FIRST](https://github.com/FIRST-Tech-Challenge/FtcRobotController), its license in [LICENSE](LICENSE).
-- `pedro/procedures/`: [Pedro Pathing Quickstart](https://github.com/Pedro-Pathing/Quickstart).
+Our code (`pathplanner/`, `solverslib/`, `ivy/`, `pedro/Constants.java`, `pedro/Tuning.java`, the tests and
+this README) is MIT licensed, copyright FTC 16751: see [LICENSE](LICENSE). The rest keeps its own license:
+
+- The FTC SDK (everything from FIRST's FtcRobotController): [FIRST](https://github.com/FIRST-Tech-Challenge/FtcRobotController),
+  license in [LICENSE-FTC-SDK](LICENSE-FTC-SDK).
+- `pedro/procedures/`: copied from the [Pedro Pathing Quickstart](https://github.com/Pedro-Pathing/Quickstart),
+  under that repository's license.
 - The field image: from the [Pedro Visualizer](https://github.com/Pedro-Pathing/Visualizer) (Apache-2.0),
   widened for PathPlanner.
 - [PathPlanner](https://github.com/mjansen4857/pathplanner) by FRC team 3015.
