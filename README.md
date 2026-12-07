@@ -29,11 +29,26 @@ TeamCode/src/main/java/org/firstinspires/ftc/teamcode/
 TeamCode/src/main/deploy/pathplanner/   PathPlanner's project: autos/, paths/, settings.json
 TeamCode/src/test/                      laptop tests
 doc/pathplanner/                        the BIOBUZZ field image for PathPlanner
+doc/BIOBUZZ_FIELD.md                    the field in Pedro's coordinates: landmarks, flowers, Hives, rules for autos
+doc/AUTO_COOKBOOK.md                    box layouts for common auto moves (push and stop, leave time to park, if / else...)
+AGENTS.md, CLAUDE.md, .claude/skills/   for AI coding agents (below)
 ```
 
-The example robot is a mecanum drive with a goBILDA Pinpoint and one intake motor. Both examples register
-the same named commands (`intakeIn`, `intakeOut`, `intakeStop`, `intakeHold`), so the example auto runs on
-either library.
+The example robot is a mecanum drive with a goBILDA Pinpoint, an intake motor and a launcher (a flywheel
+motor and a feeder motor). Both examples register the same named commands, so the example autos run on
+either library:
+
+| Name | Does |
+|---|---|
+| `intakeIn`, `intakeOut`, `intakeStop` | turn the intake on or off, and finish at once |
+| `intakeHold` | intake in until the command is stopped (use it in a Deadline group) |
+| `spinUp`, `spinDown` | start or stop the launcher's flywheel, and finish at once |
+| `shootAll` | wait for the flywheel's speed, run the feeder 1.5 s |
+| `ifIntakeLoaded`, `ifIntakeEmpty` | conditions: is anything in the intake (from the motor's current) |
+| `waitUntilStopped` | every robot: done once the robot has driven and then stopped (pushing into something) |
+| `waitUntilTimeLeft<N>` | every robot: done when N seconds of the auto are left, e.g. `waitUntilTimeLeft5` |
+
+[doc/AUTO_COOKBOOK.md](doc/AUTO_COOKBOOK.md) shows how to put them together.
 
 ## 1. Pick your command library
 
@@ -47,8 +62,9 @@ Both work as they are, so you can also keep both while you compare.
 ## 2. Set up the robot
 
 1. In the Driver Hub's robot configuration, name the drive motors `frontLeft`, `backLeft`, `frontRight`,
-   `backRight`, the Pinpoint `pinpoint` and the intake motor `intake`. Or change the names in
-   `pedro/Constants.java` and the example's `IntakeSubsystem` / `Intake`.
+   `backRight`, the Pinpoint `pinpoint`, and the example's motors `intake`, `launcher` and `feeder`. Or
+   change the names in `pedro/Constants.java` and the example's mechanisms. A robot without a launcher:
+   delete `LauncherSubsystem` / `Launcher` and its lines in the example auto.
 2. Deploy (Android Studio's Run button).
 3. **Tune Pedro.** Nothing follows a path until this is done. On the robot's Wi-Fi, open
    `http://192.168.43.1:10158` in a browser and run AutoTune's procedures in order: Mecanum, Pinpoint,
@@ -72,7 +88,9 @@ Both work as they are, so you can also keep both while you compare.
 
 ## 4. Make an auto
 
-1. **Paths:** draw them in the `Example` path folder (rename it for your robot). Waypoints and their handles
+1. **Paths:** draw them in the `Example` path folder (rename it for your robot). The `Landmarks` folder
+   holds BIOBUZZ spots (starts, flowers, parks) as linked waypoints: link your waypoints to them
+   ([doc/BIOBUZZ_FIELD.md](doc/BIOBUZZ_FIELD.md)). Waypoints and their handles
    are the curve. Set the **starting state** and **goal end state** rotations, and add **rotation targets** to
    face somewhere on the way.
 2. **Auto:** make it in the `Example` auto folder; the OpMode lists only the autos in its own folder
@@ -95,6 +113,8 @@ Both work as they are, so you can also keep both while you compare.
 
 - "Run the intake **while** driving, stop it when the path ends": Deadline, the path first, then `intakeHold`.
 - "Drive there, but **give up** after 5 s": Race, the path and a 5 s Wait.
+
+More in [doc/AUTO_COOKBOOK.md](doc/AUTO_COOKBOOK.md).
 
 **If:** PathPlanner has no "if" box. A Sequential group whose first box is a **condition** runs the rest of
 the group only if the condition is true when the group starts. Register one with
@@ -142,6 +162,25 @@ commands.register("liftUp", () -> instant(lift::up).requiring(lift));
 Each name holds a recipe (`() ->`), so an auto that uses a name twice gets a new command each time. Add new
 names to `RepoAutosTest.NAMES` so the laptop test knows them.
 
+Logic that decides from sensor numbers is easiest to get right as a plain class with a laptop test, fed
+by the mechanism every loop: `pathplanner/IntakeLoad.java` and `StopCheck.java` are examples.
+
+## Using an AI coding agent
+
+[AGENTS.md](AGENTS.md) tells coding agents (Claude Code, Codex, Copilot, Cursor...) the versions, units,
+traps and rules of this repo; `CLAUDE.md` points Claude Code at it. `.claude/skills/` has step-by-step
+skills Claude Code picks up by itself, and other agents can read as docs:
+
+| Skill | For |
+|---|---|
+| `add-mechanism` | a new subsystem, its commands and its PathPlanner names |
+| `make-auto` | planning, writing or fixing PathPlanner autos |
+| `tune-pedro` | AutoTune, and what to check when paths go wrong |
+| `pull-robot-log` | pulling a Control Hub's logs over USB and finding the error |
+| `push-autos` | sending autos to the robot without a deploy |
+
+Edit them for your team: they're plain Markdown.
+
 ## Laptop tests
 
 ```bash
@@ -153,8 +192,8 @@ without a robot. `RepoAutosTest` fails if an auto uses a name the robot doesn't 
 
 ## License and credits
 
-Our code (`pathplanner/`, `solverslib/`, `ivy/`, `pedro/Constants.java`, `pedro/Tuning.java`, the tests and
-this README) is MIT licensed, copyright FTC 16751: see [LICENSE](LICENSE). The rest keeps its own license:
+Our code (`pathplanner/`, `solverslib/`, `ivy/`, `pedro/Constants.java`, `pedro/Tuning.java`, the tests,
+the docs, the skills and this README) is MIT licensed, copyright FTC 16751: see [LICENSE](LICENSE). The rest keeps its own license:
 
 - The FTC SDK (everything from FIRST's FtcRobotController): [FIRST](https://github.com/FIRST-Tech-Challenge/FtcRobotController),
   license in [LICENSE-FTC-SDK](LICENSE-FTC-SDK).
