@@ -26,4 +26,9 @@ dependencies {
     // Using Ivy instead? Delete these two lines and the solverslib/ folder.
     implementation 'org.solverslib:core:0.3.6'
     implementation 'org.solverslib:pedroPathing:0.3.6'
+
+    // Ivy (https://pedropathing.com/docs/ivy), Pedro Pathing's command library; its pedro module has
+    // PedroCommands.follow. Using SolversLib instead? Delete these two lines and the ivy/ folder.
+    implementation 'com.pedropathing.ivy:core:1.1.1'
+    implementation 'com.pedropathing.ivy:pedro:1.1.1'
 }
