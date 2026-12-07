@@ -3,11 +3,13 @@ package org.firstinspires.ftc.teamcode.pathplanner;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 
 /**
  * Runs an auto made in PathPlanner. Library-free: solverslib/SolversPathPlannerOpMode and
@@ -21,6 +23,12 @@ import java.util.List;
  * about the field's centre (PathPlannerPaths.FIELD_CENTER_IN).
  *
  * PLAY: the robot's pose becomes the auto's start pose, then the auto runs.
+ *
+ * Every robot gets two waits, with no mechanism behind them:
+ *   waitUntilStopped      done once the robot has driven at least 6 in and then stood still for 0.3 s
+ *                         (StopCheck). Race it against a path that ends pushing into something.
+ *   waitUntilTimeLeft<N>  done when N seconds of the 30 s auto are left, e.g. waitUntilTimeLeft4. Put it
+ *                         in a Race with the rest of the auto, then park.
  *
  * @param <C> the command library's command type
  */
@@ -41,6 +49,10 @@ public abstract class PathPlannerOpMode<C> extends OpMode {
     private String problem = "";     // why it cannot run
     private String step = "waiting for PLAY";
 
+    /** The auto period, seconds. waitUntilTimeLeft counts down from it, starting at PLAY. */
+    public static final double AUTO_SECONDS = 30;
+    private final ElapsedTime autoClock = new ElapsedTime();
+
     /** The PathPlanner auto folder this robot's autos are in. */
     protected abstract String autoFolder();
 
@@ -51,7 +63,8 @@ public abstract class PathPlannerOpMode<C> extends OpMode {
     public void init() {
         resetCommands();   // first: nothing left over from the last OpMode
         follower = Constants.createFollower(hardwareMap);
-        registerCommands(commands);
+        registerWaits();
+        registerCommands(commands);   // after: a robot may replace a wait with its own
         files = new PathPlannerFiles(hardwareMap);
         try {
             autos = files.autoNames(autoFolder());
@@ -89,6 +102,7 @@ public abstract class PathPlannerOpMode<C> extends OpMode {
 
     @Override
     public void start() {
+        autoClock.reset();
         if (auto == null) {
             telemetry.log().add("Auto not run: " + problem);
             return;
@@ -100,16 +114,35 @@ public abstract class PathPlannerOpMode<C> extends OpMode {
     @Override
     public void loop() {
         follower.update();   // Pedro: read the Pinpoint, drive the wheels
+        periodic();
         runCommands();
         Pose pose = follower.pose();
         telemetry.addData("Auto", autos.isEmpty() ? "(none)" : autos.get(chosen));
         telemetry.addData("Step", step);
+        telemetry.addData("Time left", "%.1f s", secondsLeft());
         telemetry.addData("Pose", "x %.1f  y %.1f  heading %.0f", pose.x(), pose.y(), Math.toDegrees(pose.heading()));
     }
 
     @Override
     public void stop() {
         resetCommands();
+    }
+
+    /** Seconds of the auto period left (negative once it is over). */
+    protected double secondsLeft() {
+        return AUTO_SECONDS - autoClock.seconds();
+    }
+
+    /** Every loop, after Pedro's update and before the commands: update sensors that need it. */
+    protected void periodic() {
+    }
+
+    private void registerWaits() {
+        commands.register("waitUntilStopped", () -> {
+            StopCheck check = new StopCheck();   // one per use: it starts from where the robot is when it starts
+            return waitUntil(() -> check.update(autoClock.seconds(), follower.pose().x(), follower.pose().y()));
+        });
+        commands.registerNumbered("waitUntilTimeLeft", seconds -> waitUntil(() -> secondsLeft() <= seconds));
     }
 
     /** A path, named command or marker is starting: the adapter calls this, for telemetry. */
@@ -154,6 +187,9 @@ public abstract class PathPlannerOpMode<C> extends OpMode {
 
     /** The auto as one command. Throws IllegalArgumentException, with a message for INIT, if it cannot be. */
     protected abstract C build(AutoStep auto);
+
+    /** A command that does nothing and is done once the condition is true. */
+    protected abstract C waitUntil(BooleanSupplier condition);
 
     /** Start the auto. */
     protected abstract void schedule(C auto);

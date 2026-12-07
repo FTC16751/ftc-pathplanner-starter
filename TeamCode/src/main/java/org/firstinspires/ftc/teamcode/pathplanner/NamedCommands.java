@@ -5,6 +5,7 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
+import java.util.function.DoubleFunction;
 import java.util.function.Supplier;
 
 /**
@@ -27,16 +28,26 @@ import java.util.function.Supplier;
  * runs the rest of the group only if the condition is true when the group starts. Anywhere else a
  * condition's name is refused.
  *
+ * Numbered names: registerNumbered("waitUntilTimeLeft", seconds -> ...) gives waitUntilTimeLeft5,
+ * waitUntilTimeLeft2.5 and so on, the number typed straight after the name in PathPlanner.
+ *
  * @param <C> the command library's command type
  */
 public class NamedCommands<C> {
 
     private final Map<String, Supplier<C>> commands = new LinkedHashMap<>();
     private final Map<String, BooleanSupplier> conditions = new LinkedHashMap<>();
+    private final Map<String, DoubleFunction<C>> numbered = new LinkedHashMap<>();
 
     /** Add an action by this name. Returns this list, so registers can chain. */
     public NamedCommands<C> register(String name, Supplier<C> command) {
         commands.put(name, command);
+        return this;
+    }
+
+    /** Add a family of names: the prefix followed by a number, e.g. waitUntilTimeLeft5. */
+    public NamedCommands<C> registerNumbered(String prefix, DoubleFunction<C> command) {
+        numbered.put(prefix, command);
         return this;
     }
 
@@ -52,10 +63,12 @@ public class NamedCommands<C> {
             throw new IllegalArgumentException("\"" + name + "\" only works as the first box of a Sequential group");
         }
         Supplier<C> command = commands.get(name);
-        if (command == null) {
-            throw new IllegalArgumentException("this robot has no named command \"" + name + "\". It has: " + String.join(", ", names()));
+        if (command != null) return command.get();
+        for (Map.Entry<String, DoubleFunction<C>> family : numbered.entrySet()) {
+            String number = name.startsWith(family.getKey()) ? name.substring(family.getKey().length()) : "";
+            if (number.matches("\\d+(\\.\\d+)?")) return family.getValue().apply(Double.parseDouble(number));
         }
-        return command.get();
+        throw new IllegalArgumentException("this robot has no named command \"" + name + "\". It has: " + String.join(", ", names()));
     }
 
     /** The condition by this name, or null if it is not one. */
@@ -66,6 +79,7 @@ public class NamedCommands<C> {
     /** Every name, actions then conditions, for INIT telemetry. */
     public Set<String> names() {
         Set<String> names = new LinkedHashSet<>(commands.keySet());
+        for (String prefix : numbered.keySet()) names.add(prefix + "<N>");
         names.addAll(conditions.keySet());
         return names;
     }

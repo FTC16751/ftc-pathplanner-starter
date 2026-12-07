@@ -3,9 +3,12 @@ package org.firstinspires.ftc.teamcode.solverslib;
 import com.seattlesolvers.solverslib.command.Command;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.Subsystem;
+import com.seattlesolvers.solverslib.command.WaitUntilCommand;
 
 import org.firstinspires.ftc.teamcode.pathplanner.AutoStep;
 import org.firstinspires.ftc.teamcode.pathplanner.PathPlannerOpMode;
+
+import java.util.function.BooleanSupplier;
 
 /**
  * PathPlannerOpMode on SolversLib's command scheduler. A robot's PathPlanner auto extends this (see
@@ -26,6 +29,11 @@ public abstract class SolversPathPlannerOpMode extends PathPlannerOpMode<Command
     @Override
     protected Command build(AutoStep auto) {
         return new AutoBuilder(commands, follower, drive, this::onStep).build(auto);
+    }
+
+    @Override
+    protected Command waitUntil(BooleanSupplier condition) {
+        return new WaitUntilCommand(condition);
     }
 
     @Override

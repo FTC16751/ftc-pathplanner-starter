@@ -8,18 +8,27 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
+import org.firstinspires.ftc.teamcode.pathplanner.IntakeLoad;
+
 /**
  * An example mechanism: one motor that pulls game pieces in or pushes them out. Ivy has no Subsystem
  * class: any object can be a requirement, so every command that moves the motor requires this Intake,
  * and two of them never run at once (the newer one interrupts the older).
  *
  * The methods do the work; the commands wrap them for gamepad buttons and PathPlanner named commands.
+ *
+ * held(): is anything in, from the motor's current (IntakeLoad). Call update() every loop; tune
+ * LOAD.MARGIN_AMPS on your robot.
  */
 public class Intake {
 
     public static final double POWER = 1.0;
 
+    public static final IntakeLoad.Settings LOAD = new IntakeLoad.Settings();
+
     private final DcMotorEx motor;
+    private final IntakeLoad load = new IntakeLoad(LOAD);
 
     /** "intake" is the motor's name in the robot's configuration on the Driver Hub. */
     public Intake(HardwareMap hardwareMap) {
@@ -30,6 +39,14 @@ public class Intake {
     public void in()   { motor.setPower(POWER); }
     public void out()  { motor.setPower(-POWER); }
     public void stop() { motor.setPower(0); }
+
+    /** True when something is in the intake. Read it with the intake running and away from the pickup. */
+    public boolean held() { return load.held(); }
+
+    /** Every loop. Reading the current costs a hub read (a few ms). */
+    public void update() {
+        load.update(motor.getCurrent(CurrentUnit.AMPS), motor.getPower(), System.currentTimeMillis());
+    }
 
     /** Turn on and finish at once; the intake keeps running until told otherwise. */
     public Command inCommand()   { return instant(this::in).requiring(this); }

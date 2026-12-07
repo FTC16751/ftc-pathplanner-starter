@@ -2,9 +2,12 @@ package org.firstinspires.ftc.teamcode.ivy;
 
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.ivy.commands.Commands;
 
 import org.firstinspires.ftc.teamcode.pathplanner.AutoStep;
 import org.firstinspires.ftc.teamcode.pathplanner.PathPlannerOpMode;
+
+import java.util.function.BooleanSupplier;
 
 /**
  * PathPlannerOpMode on Ivy's scheduler. A robot's PathPlanner auto extends this (see ExampleIvyAuto):
@@ -22,6 +25,11 @@ public abstract class IvyPathPlannerOpMode extends PathPlannerOpMode<Command> {
     protected Command build(AutoStep auto) {
         follower.holdEnd.set(true);   // hold each path's end pose until the next move
         return new AutoBuilder(commands, follower, this::onStep).build(auto);
+    }
+
+    @Override
+    protected Command waitUntil(BooleanSupplier condition) {
+        return Commands.waitUntil(condition);
     }
 
     @Override

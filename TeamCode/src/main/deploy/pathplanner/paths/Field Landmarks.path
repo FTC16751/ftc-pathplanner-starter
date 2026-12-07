@@ -1,0 +1,294 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 2.048114450343273,
+        "y": 0.25052625120318894
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 2.2225240264646784,
+        "y": 0.4296387849833565
+      },
+      "isLocked": true,
+      "linkedName": "Blue Audience Start"
+    },
+    {
+      "anchor": {
+        "x": 2.39776,
+        "y": 0.6095999999999999
+      },
+      "prevControl": {
+        "x": 2.1486080979655036,
+        "y": 0.5890250221727273
+      },
+      "nextControl": {
+        "x": 2.6469119020344962,
+        "y": 0.6301749778272725
+      },
+      "isLocked": true,
+      "linkedName": "Blue Audience Flower Back"
+    },
+    {
+      "anchor": {
+        "x": 2.39776,
+        "y": 0.2794
+      },
+      "prevControl": {
+        "x": 2.1478613984921164,
+        "y": 0.272280381723422
+      },
+      "nextControl": {
+        "x": 2.6476586015078833,
+        "y": 0.2865196182765779
+      },
+      "isLocked": true,
+      "linkedName": "Blue Audience Flower In"
+    },
+    {
+      "anchor": {
+        "x": 3.2893,
+        "y": 0.635
+      },
+      "prevControl": {
+        "x": 3.116012954880523,
+        "y": 0.45480122088715363
+      },
+      "nextControl": {
+        "x": 3.4625870451194767,
+        "y": 0.8151987791128463
+      },
+      "isLocked": true,
+      "linkedName": "Blue Audience Park"
+    },
+    {
+      "anchor": {
+        "x": 3.2893,
+        "y": 1.2065
+      },
+      "prevControl": {
+        "x": 3.2850666666666664,
+        "y": 0.9143999999999999
+      },
+      "nextControl": {
+        "x": 3.2935333333333334,
+        "y": 1.4986
+      },
+      "isLocked": true,
+      "linkedName": "Blue Scoring Park"
+    },
+    {
+      "anchor": {
+        "x": 2.9844999999999997,
+        "y": 2.3876
+      },
+      "prevControl": {
+        "x": 2.958259390562104,
+        "y": 2.1389809532309965
+      },
+      "nextControl": {
+        "x": 3.0107406094378955,
+        "y": 2.636219046769003
+      },
+      "isLocked": false,
+      "linkedName": "Blue Scoring Flower Back"
+    },
+    {
+      "anchor": {
+        "x": 3.4168646391814423,
+        "y": 2.3876
+      },
+      "prevControl": {
+        "x": 3.479334143936885,
+        "y": 2.1455306690726608
+      },
+      "nextControl": {
+        "x": 3.354395134426,
+        "y": 2.629669330927339
+      },
+      "isLocked": true,
+      "linkedName": "Blue Scoring Flower In"
+    },
+    {
+      "anchor": {
+        "x": 2.9844999999999997,
+        "y": 2.3876
+      },
+      "prevControl": {
+        "x": 3.175,
+        "y": 2.2246166666666665
+      },
+      "nextControl": {
+        "x": 2.7939999999999996,
+        "y": 2.5505833333333334
+      },
+      "isLocked": true,
+      "linkedName": "Blue Scoring Flower Back"
+    },
+    {
+      "anchor": {
+        "x": 2.1717,
+        "y": 3.3655
+      },
+      "prevControl": {
+        "x": 2.4114524083905455,
+        "y": 3.206171041867198
+      },
+      "nextControl": {
+        "x": 1.9319475916094546,
+        "y": 3.524828958132802
+      },
+      "isLocked": true,
+      "linkedName": "Blue Scoring Start"
+    },
+    {
+      "anchor": {
+        "x": 1.5459855496567272,
+        "y": 3.3435737487968114
+      },
+      "prevControl": {
+        "x": 1.778849887026632,
+        "y": 3.4345363805819304
+      },
+      "nextControl": {
+        "x": 1.3131212122868223,
+        "y": 3.2526111170116923
+      },
+      "isLocked": true,
+      "linkedName": "Red Scoring Start"
+    },
+    {
+      "anchor": {
+        "x": 1.1963400000000002,
+        "y": 2.9845
+      },
+      "prevControl": {
+        "x": 1.4454919020344965,
+        "y": 3.005074977827272
+      },
+      "nextControl": {
+        "x": 0.9471880979655039,
+        "y": 2.9639250221727282
+      },
+      "isLocked": true,
+      "linkedName": "Red Scoring Flower Back"
+    },
+    {
+      "anchor": {
+        "x": 1.1963400000000002,
+        "y": 3.3147
+      },
+      "prevControl": {
+        "x": 1.4462386015078834,
+        "y": 3.3218196182765785
+      },
+      "nextControl": {
+        "x": 0.946441398492117,
+        "y": 3.307580381723422
+      },
+      "isLocked": true,
+      "linkedName": "Red Scoring Flower In"
+    },
+    {
+      "anchor": {
+        "x": 0.3048000000000002,
+        "y": 2.9591000000000003
+      },
+      "prevControl": {
+        "x": 0.47808704511947697,
+        "y": 3.139298779112847
+      },
+      "nextControl": {
+        "x": 0.1315129548805235,
+        "y": 2.7789012208871537
+      },
+      "isLocked": true,
+      "linkedName": "Red Scoring Park"
+    },
+    {
+      "anchor": {
+        "x": 0.3048000000000002,
+        "y": 2.3876
+      },
+      "prevControl": {
+        "x": 0.3090333333333335,
+        "y": 2.6797
+      },
+      "nextControl": {
+        "x": 0.30056666666666687,
+        "y": 2.0955
+      },
+      "isLocked": true,
+      "linkedName": "Red Audience Park"
+    },
+    {
+      "anchor": {
+        "x": 0.2794000000000003,
+        "y": 1.2065000000000001
+      },
+      "prevControl": {
+        "x": 0.21693049524455782,
+        "y": 1.4485693309273395
+      },
+      "nextControl": {
+        "x": 0.34186950475544275,
+        "y": 0.9644306690726607
+      },
+      "isLocked": true,
+      "linkedName": "Red Audience Flower In"
+    },
+    {
+      "anchor": {
+        "x": 0.6096000000000004,
+        "y": 1.2065000000000001
+      },
+      "prevControl": {
+        "x": 0.41910000000000036,
+        "y": 1.3694833333333334
+      },
+      "nextControl": {
+        "x": 0.8001000000000004,
+        "y": 1.0435166666666669
+      },
+      "isLocked": true,
+      "linkedName": "Red Audience Flower Back"
+    },
+    {
+      "anchor": {
+        "x": 1.4224,
+        "y": 0.22860000000000014
+      },
+      "prevControl": {
+        "x": 1.262599625779545,
+        "y": 0.42085982523398535
+      },
+      "nextControl": null,
+      "isLocked": true,
+      "linkedName": "Red Audience Start"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 1.5,
+    "maxAcceleration": 1.5,
+    "maxAngularVelocity": 360.0,
+    "maxAngularAcceleration": 360.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": -90.0
+  },
+  "reversed": false,
+  "folder": "Landmarks",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": -90.14935495149764
+  },
+  "useDefaultConstraints": true
+}

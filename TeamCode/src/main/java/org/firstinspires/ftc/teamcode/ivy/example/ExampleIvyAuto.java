@@ -10,11 +10,14 @@ import org.firstinspires.ftc.teamcode.pathplanner.NamedCommands;
  * Runs any auto in PathPlanner's "Example" auto folder. Pick it with the D-pad during INIT.
  *
  * The names below are what students type in PathPlanner's Named Command boxes:
- * intakeIn, intakeOut, intakeStop, intakeHold. The same names as ExampleSolversAuto, so the same
+ * intakeIn, intakeOut, intakeStop, intakeHold, spinUp, shootAll, spinDown; the conditions ifIntakeLoaded
+ * and ifIntakeEmpty; and every robot's waitUntilStopped and waitUntilTimeLeft<N> (PathPlannerOpMode). The same names as ExampleSolversAuto, so the same
  * PathPlanner autos run on either library.
  */
 @Autonomous(name = "Ivy: PathPlanner Auto", group = "Example", preselectTeleOp = "Ivy: Example TeleOp")
 public class ExampleIvyAuto extends IvyPathPlannerOpMode {
+
+    private Intake intake;
 
     @Override
     protected String autoFolder() {
@@ -23,10 +26,22 @@ public class ExampleIvyAuto extends IvyPathPlannerOpMode {
 
     @Override
     protected void registerCommands(NamedCommands<Command> commands) {
-        Intake intake = new Intake(hardwareMap);
+        intake = new Intake(hardwareMap);
         commands.register("intakeIn", intake::inCommand)
                 .register("intakeOut", intake::outCommand)
                 .register("intakeStop", intake::stopCommand)
-                .register("intakeHold", intake::holdInCommand);
+                .register("intakeHold", intake::holdInCommand)
+                .condition("ifIntakeLoaded", intake::held)
+                .condition("ifIntakeEmpty", () -> !intake.held());
+        Launcher launcher = new Launcher(hardwareMap);
+        commands.register("spinUp", launcher::spinUpCommand)
+                .register("shootAll", launcher::shootAllCommand)
+                .register("spinDown", launcher::spinDownCommand);
+    }
+
+    /** Ivy has no subsystem periodic(): update the intake's load here. */
+    @Override
+    protected void periodic() {
+        intake.update();
     }
 }
