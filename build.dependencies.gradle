@@ -20,4 +20,10 @@ dependencies {
     // http://192.168.43.1:10158 (pedro/Tuning.java lists the procedures). Same versions as Pedro's Quickstart.
     implementation 'com.pedropathing:revhub:3.0.2'
     implementation 'com.pedropathing:tuning:1.0.3'
+
+    // SolversLib (https://docs.seattlesolvers.com), the FTCLib fork: commands, subsystems, gamepad bindings.
+    // Its pedroPathing module (FollowPathCommand) needs Pedro 3. Don't add FTCLib alongside it.
+    // Using Ivy instead? Delete these two lines and the solverslib/ folder.
+    implementation 'org.solverslib:core:0.3.6'
+    implementation 'org.solverslib:pedroPathing:0.3.6'
 }
