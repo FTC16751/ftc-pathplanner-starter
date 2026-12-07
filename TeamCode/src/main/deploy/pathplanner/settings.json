@@ -1,0 +1,36 @@
+{
+  "robotWidth": 0.4572,
+  "robotLength": 0.4572,
+  "holonomicMode": true,
+  "pathFolders": [
+    "Example"
+  ],
+  "autoFolders": [
+    "Example"
+  ],
+  "defaultMaxVel": 1.5,
+  "defaultMaxAccel": 1.5,
+  "defaultMaxAngVel": 360.0,
+  "defaultMaxAngAccel": 360.0,
+  "defaultNominalVoltage": 12.0,
+  "robotMass": 15.0,
+  "robotMOI": 0.5,
+  "robotTrackwidth": 0.4,
+  "driveWheelRadius": 0.052,
+  "driveGearing": 19.2,
+  "maxDriveSpeed": 1.5,
+  "driveMotorType": "krakenX60",
+  "driveCurrentLimit": 60.0,
+  "wheelCOF": 1.0,
+  "flModuleX": 0.18,
+  "flModuleY": 0.18,
+  "frModuleX": 0.18,
+  "frModuleY": -0.18,
+  "blModuleX": -0.18,
+  "blModuleY": 0.18,
+  "brModuleX": -0.18,
+  "brModuleY": -0.18,
+  "bumperOffsetX": 0.0,
+  "bumperOffsetY": 0.0,
+  "robotFeatures": []
+}
