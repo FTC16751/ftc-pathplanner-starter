@@ -1,6 +1,7 @@
 repositories {
     mavenCentral()
     google() // Needed for androidx
+    maven { url = 'https://repo.dairy.foundation/releases/' }   // SolversLib, and the class scanner Pedro's AutoTune uses
 }
 
 dependencies {
@@ -13,5 +14,10 @@ dependencies {
     implementation 'org.firstinspires.ftc:FtcCommon:12.0.0'
     implementation 'org.firstinspires.ftc:Vision:12.0.0'
     implementation 'androidx.appcompat:appcompat:1.2.0'
-}
 
+    // Pedro Pathing 3 (https://pedropathing.com). revhub carries the core follower plus the REV hub
+    // drivetrains and localizers; tuning is AutoTune, the tuning page the robot hosts at
+    // http://192.168.43.1:10158 (pedro/Tuning.java lists the procedures). Same versions as Pedro's Quickstart.
+    implementation 'com.pedropathing:revhub:3.0.2'
+    implementation 'com.pedropathing:tuning:1.0.3'
+}
