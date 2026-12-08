@@ -26,6 +26,9 @@ Dependencies live in `build.dependencies.gradle`.
 ./gradlew :TeamCode:pushAutos                  # copy PathPlanner files to a connected robot (adb)
 ```
 
+- On an Apple silicon Mac without Rosetta, `assembleDebug` fails in a strip task ("bad CPU type"): FIRST's
+  `build.common.gradle` pins NDK 21.3, which is Intel-only. Ask the person to install Rosetta
+  (`softwareupdate --install-rosetta`); don't edit FIRST's file. The laptop tests don't need it.
 - Run the tests after every change. `RepoAutosTest` reads every auto in `src/main/deploy/pathplanner` and
   fails on a named command the robot doesn't have.
 - Unit tests run with `returnDefaultValues = true`: Android/FTC classes exist but return 0/null. Test logic

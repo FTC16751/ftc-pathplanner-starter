@@ -62,10 +62,13 @@ Both work as they are, so you can also keep both while you compare.
 ## 2. Set up the robot
 
 1. In the Driver Hub's robot configuration, name the drive motors `frontLeft`, `backLeft`, `frontRight`,
-   `backRight`, the Pinpoint `pinpoint`, and the example's motors `intake`, `launcher` and `feeder`. Or
-   change the names in `pedro/Constants.java` and the example's mechanisms. A robot without a launcher:
-   delete `LauncherSubsystem` / `Launcher` and its lines in the example auto.
-2. Deploy (Android Studio's Run button).
+   `backRight` and the Pinpoint `pinpoint` (or change the names in `pedro/Constants.java`). That is all
+   the **Drive Only Auto** needs. The example autos also need the example's motors `intake`, `launcher`
+   and `feeder`: name yours to match, or change the names in the example's mechanisms. A robot without a
+   launcher: delete `LauncherSubsystem` / `Launcher` and its lines in the example auto.
+2. Deploy (Android Studio's Run button). On an Apple silicon Mac the build may fail in a `strip` step with
+   "bad CPU type": FIRST's SDK pins an Android NDK that only has Intel tools. Install Rosetta once
+   (`softwareupdate --install-rosetta` in Terminal) and build again.
 3. **Tune Pedro.** Nothing follows a path until this is done. On the robot's Wi-Fi, open
    `http://192.168.43.1:10158` in a browser and run AutoTune's procedures in order: Mecanum, Pinpoint,
    Foresight, then Tests. Each one says what to paste into `pedro/Constants.java`. Pedro's docs:
@@ -140,7 +143,11 @@ Autos are read at INIT, so re-INIT after a push.
 
 ## 6. Run it
 
-On the Driver Hub pick **SolversLib: PathPlanner Auto** or **Ivy: PathPlanner Auto**. During INIT:
+**First run: drive only.** With just a drivetrain and a tuned Pedro, pick **SolversLib: Drive Only Auto**
+or **Ivy: Drive Only Auto**. Its one auto, `Drive Test` (PathPlanner's `Drive Only` folder), drives the
+example's leave-and-park route with no mechanisms: on red, start at (56, 8) facing -90 degrees.
+
+With the mechanisms in place, pick **SolversLib: PathPlanner Auto** or **Ivy: PathPlanner Auto**. During INIT:
 - **X** = blue, **B** = red. One auto serves both alliances: an auto drawn on the other alliance's half runs
   turned 180 degrees about the field's centre (the BIOBUZZ field is red's half turned 180 degrees; red's half
   is x < 70.75 in). Change `PathPlannerPaths.FIELD_CENTER_IN` for another field.

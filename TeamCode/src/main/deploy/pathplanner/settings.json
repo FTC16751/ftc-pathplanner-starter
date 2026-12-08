@@ -3,10 +3,12 @@
   "robotLength": 0.4572,
   "holonomicMode": true,
   "pathFolders": [
+    "Drive Only",
     "Example",
     "Landmarks"
   ],
   "autoFolders": [
+    "Drive Only",
     "Example"
   ],
   "defaultMaxVel": 1.5,
